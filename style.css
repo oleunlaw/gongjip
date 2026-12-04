@@ -127,3 +127,4 @@ ol.todo p{font-size:16.5px;color:#3d4556;margin-top:6px}
   h1{font-size:32px;margin-top:40px}
   .sit:hover{border-color:var(--navy)}
 }
+.video.wide{max-width:none;aspect-ratio:16/9}
