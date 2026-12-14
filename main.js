@@ -46,3 +46,31 @@ var CONFIG = {
     if (a.getAttribute('href') === '#') e.preventDefault(); // 아직 번호·링크 없음(시안)
   });
 })();
+
+/* ===== Q&A 시안 (2026-12-14) ===== */
+(function () {
+  function openQ() {
+    var m = location.hash.match(/^#q(\d+)$/); if (!m) return;
+    var d = document.getElementById('q' + m[1]); if (!d) return;
+    var all = d.closest('.qa-all'); if (all) all.open = true;
+    d.open = true; d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+    setTimeout(function () { d.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 30);
+  }
+  window.addEventListener('hashchange', openQ); openQ();
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('.qa-vid[data-yt]');
+    if (v && !v.querySelector('iframe')) {
+      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+    }
+    var s = e.target.closest('.st');
+    if (s) {
+      document.querySelectorAll('.st').forEach(function (b) { b.classList.toggle('on', b === s); });
+      document.querySelectorAll('.sp').forEach(function (p) { p.classList.toggle('on', p.dataset.sp === s.dataset.st); });
+    }
+  });
+  document.querySelectorAll('.qa').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && window.gtag) gtag('event', 'qa_open', {question: d.id, page_type: document.body.getAttribute('data-page') || ''});
+    });
+  });
+})();
